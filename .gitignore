@@ -1,0 +1,19 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Extracted docx (optional temp)
+chapter1_extract/
+formula_extract/
+chapter1.zip
+formula.zip
+
+# IDE
+.idea/
+.vscode/
+*.suo
+*.user
+
+# Logs
+*.log
+npm-debug.log*

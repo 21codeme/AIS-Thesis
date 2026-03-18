@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bale Cost Allocation & Profit Analysis System | Thrift Stores</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Design 1 style: blue header with nav -->
+  <header class="main-header">
+    <div class="header-inner">
+      <span class="header-icon" aria-hidden="true">🪣</span>
+      <h1 class="header-title">Thrift Store Inventory & Cost Allocation System</h1>
+      <nav class="header-nav">
+        <a href="#" class="nav-link active">Dashboard</a>
+        <a href="#" class="nav-link">Manage Bales</a>
+        <a href="#" class="nav-link">Sales Reports</a>
+        <span class="nav-dropdown">Admin ▾</span>
+      </nav>
+    </div>
+  </header>
+
+  <div class="app">
+    <!-- Design 2 style: page title -->
+    <div class="page-title">
+      <h2>Bale Cost Allocation & Profit Analysis System</h2>
+      <p class="subtitle">For Thrift Stores — NRV / Relative Sales Value method</p>
+    </div>
+
+    <main class="dashboard">
+      <!-- Left panel: data -->
+      <div class="panel-left">
+        <section class="card bale-card">
+          <h2>Bale information</h2>
+          <div class="input-row">
+            <label>
+              <span>Bale cost (₱)</span>
+              <input type="number" id="balePrice" value="5000" min="0" step="0.01" />
+            </label>
+            <label>
+              <span>Total items</span>
+              <input type="number" id="totalItems" value="100" min="1" step="1" />
+            </label>
+          </div>
+        </section>
+
+        <!-- Design 2: Item Distribution (single table with allocation) -->
+        <section class="card">
+          <h2>Item distribution</h2>
+          <div class="table-wrap">
+            <table class="data-table" id="gradeTable">
+              <thead>
+                <tr>
+                  <th>Grade</th>
+                  <th>Quantity</th>
+                  <th>Selling price (₱)</th>
+                  <th>Allocation cost (₱)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-grade="A">
+                  <td><span class="grade-dot grade-a"></span> Class A</td>
+                  <td><input type="number" value="30" min="0" data-qty /></td>
+                  <td><input type="number" value="400" min="0" step="0.01" data-price /></td>
+                  <td class="calc allocation-cell" data-alloc>—</td>
+                </tr>
+                <tr data-grade="B">
+                  <td><span class="grade-dot grade-b"></span> Class B</td>
+                  <td><input type="number" value="50" min="0" data-qty /></td>
+                  <td><input type="number" value="150" min="0" step="0.01" data-price /></td>
+                  <td class="calc allocation-cell" data-alloc>—</td>
+                </tr>
+                <tr data-grade="C">
+                  <td><span class="grade-dot grade-c"></span> Class C</td>
+                  <td><input type="number" value="20" min="0" data-qty /></td>
+                  <td><input type="number" value="50" min="0" step="0.01" data-price /></td>
+                  <td class="calc allocation-cell" data-alloc>—</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="total-revenue">Total revenue: <strong id="totalRevenue">—</strong></p>
+        </section>
+
+        <section class="card profit-summary">
+          <h2>Profit summary</h2>
+          <div class="summary-boxes">
+            <div class="summary-box">
+              <span class="label">Potential revenue</span>
+              <span class="value" id="potentialRevenue">—</span>
+            </div>
+            <div class="summary-box">
+              <span class="label">Total bale cost</span>
+              <span class="value cost" id="baleCostDisplay">—</span>
+            </div>
+            <div class="summary-box highlight">
+              <span class="label">Gross profit</span>
+              <span class="value" id="grossProfit">—</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Expenses & net profit</h2>
+          <div class="expenses">
+            <label>
+              <span>Rent (₱)</span>
+              <input type="number" id="rent" value="1000" min="0" step="0.01" />
+            </label>
+            <label>
+              <span>Utilities (₱)</span>
+              <input type="number" id="utility" value="2500" min="0" step="0.01" />
+            </label>
+            <label>
+              <span>Unsold items (₱)</span>
+              <input type="number" id="unsold" value="1000" min="0" step="0.01" />
+            </label>
+          </div>
+          <div class="total-expenses-row">
+            <span>Total expenses</span>
+            <strong id="totalExpenses">—</strong>
+          </div>
+          <div class="net-profit-row">
+            <span>Net profit</span>
+            <strong id="netProfit" class="net-profit-value">—</strong>
+          </div>
+        </section>
+
+        <section class="card actions">
+          <button type="button" class="btn btn-secondary" id="btnCalculate">Calculate</button>
+          <button type="button" class="btn btn-primary" id="exportExcel">Export report</button>
+          <button type="button" class="btn btn-success" id="generatePdf">Generate PDF</button>
+        </section>
+      </div>
+
+      <!-- Right panel: charts (Design 2) -->
+      <div class="panel-right">
+        <section class="card chart-card">
+          <h2>Cost allocation breakdown</h2>
+          <div class="chart-wrap">
+            <canvas id="chartAllocation" width="280" height="220"></canvas>
+          </div>
+        </section>
+        <section class="card chart-card">
+          <h2>Profit vs expenses</h2>
+          <div class="chart-wrap">
+            <canvas id="chartProfit" width="280" height="220"></canvas>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <p>Cost allocation follows IAS 2 — Relative Sales Value (NRV) method. For bale-based thrift store operations.</p>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
